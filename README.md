@@ -34,6 +34,18 @@ where `lambda_G` is the one-particle graph gap and `eta_1` is an explicitly defi
 
 The graph model retains globally count-dependent reaction rates. General spatial coagulation–fragmentation equations and unrestricted nonconstant kernels are outside the proved results.
 
+## Check the eigenvalues in Figure 1
+
+Run this standard-library check on the supplied data before regenerating the figure.
+
+```sh
+python code/certify_scaling.py
+```
+
+For each of the 279 finite eigenvalues in `results/scaling_data.json`, the program proves an absolute error bound of 10⁻¹¹. It treats the decimal values of `b` as exact and uses `beta = 1/n` in the count problem. The 37 values scaled by the square root of the system size have absolute error at most 2 × 10⁻⁹.
+
+The check applies the positive definiteness test to two shifts of each tridiagonal matrix. Rounding the successive pivots down at the lower endpoint proves that all are positive. Rounding them up at the upper endpoint finds a nonpositive pivot. These integer calculations enclose the smallest eigenvalue of the finite matrix. The infinite operators still require the analytic truncation bounds in the paper.
+
 ## Reproduce the calculations
 
 The exact checks in `code/check_certificates.py` use Python's standard library. The numerical checks require NumPy and SciPy; the figure also requires Matplotlib.
