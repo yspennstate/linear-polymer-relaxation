@@ -1,5 +1,7 @@
 # Sharp relaxation, cutoff, and graph diffusion for a linear-polymer chain
 
+Zenodo: [doi:10.5281/zenodo.23329461](https://doi.org/10.5281/zenodo.23329461) (all versions).
+
 Yitzchak Shmalo
 
 [Read the paper](paper/main.pdf).
